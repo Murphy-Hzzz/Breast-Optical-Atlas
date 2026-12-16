@@ -1,6 +1,7 @@
 cff-version: 1.2.0
 message: "Please cite this software and the atlas data release separately."
 type: software
+license: MIT
 repository-code: "https://github.com/Murphy-Hzzz/Breast-Optical-Atlas"
 title: "Breast Optical Atlas reader tools"
 authors:

@@ -106,10 +106,12 @@ python code/atlas_metrics.py report ../rebuilt_tables/dot_metrics.csv --method t
 
 The builder reads NIfTI labels and masks, plus `DOT_Recon/recon/summary_rows.csv` for each optical case. The output must be a new directory outside the data tree. If you supply a subset of case folders, the counts cover only that subset. If the input contains only Poor cases, only the case table is created. Use the original grade folder names.
 
-## Scope and citation
+## Scope, citation and licensing
 
 The repository contains reader utilities. It does not include patient data, the segmentation and compression pipeline, the DOT solver, the Jacobian or reconstruction code. The residual stored in `c2_rel_residual` is read from the data. Recomputing it would require the corresponding Jacobian.
 
 Cite the software version you used and the matching data release separately. See [CITATION.cff](CITATION.cff) for the software metadata.
 
-The atlas includes cropped [Duke MRI scans](https://doi.org/10.7937/TCIA.e3sv-re93) and [MAMA-MIA annotations](https://doi.org/10.7303/syn60868042). Retain their source citations and observe the [non-commercial reuse terms](https://creativecommons.org/licenses/by-nc/4.0/) described in the data archive. The data licence does not cover the software in this repository.
+The Python reader tools and tests are licensed under the [MIT License](LICENSE).
+
+The atlas includes cropped [Duke MRI scans](https://doi.org/10.7937/TCIA.e3sv-re93) and [MAMA-MIA annotations](https://doi.org/10.7303/syn60868042). Retain their source citations and observe the [non-commercial reuse terms](https://creativecommons.org/licenses/by-nc/4.0/) described in the data archive. The MIT License does not apply to the atlas data.
