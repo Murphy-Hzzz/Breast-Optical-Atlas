@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "Please cite this software and the atlas data release separately."
+type: software
+repository-code: "https://github.com/Murphy-Hzzz/Breast-Optical-Atlas"
+title: "Breast Optical Atlas reader tools"
+authors:
+  - name: "Breast Optical Atlas contributors"
+version: "1.0.0"
+abstract: "Python tools for plotting MRI-derived breast labels, inspecting saved diffuse optical tomography records and reporting cohort statistics."
+keywords:
+  - diffuse optical tomography
+  - magnetic resonance imaging
+  - breast atlas
+  - data validation

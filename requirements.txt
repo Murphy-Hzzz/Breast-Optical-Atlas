@@ -1,0 +1,6 @@
+# Tested with CPython 3.11.8. The CSV report alone uses only the standard library.
+numpy==1.26.4
+scipy==1.14.1
+nibabel==5.3.2
+matplotlib==3.9.2
+h5py==3.12.1

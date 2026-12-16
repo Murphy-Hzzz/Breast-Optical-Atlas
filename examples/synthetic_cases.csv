@@ -1,0 +1,5 @@
+case_id,benchmark_grade,ref_tumor_ml,ref_vessel_ml,spacing_k_mm
+DEMO_A,Good,2,1,1
+DEMO_B,Good,4,3,1.5
+DEMO_C,Fair,8,5,2
+DEMO_D,Poor,7,,2
