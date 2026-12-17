@@ -3,11 +3,10 @@ message: "Please cite this software and the atlas data release separately."
 type: software
 license: MIT
 repository-code: "https://github.com/Murphy-Hzzz/Breast-Optical-Atlas"
-title: "Breast Optical Atlas reader tools"
+title: "Breast Optical Atlas: Python reader tools and MATLAB code for diffuse optical tomography"
 authors:
   - name: "Breast Optical Atlas contributors"
-version: "1.0.0"
-abstract: "Python tools for plotting MRI-derived breast labels, inspecting saved diffuse optical tomography records and reporting cohort statistics."
+abstract: "Python tools for plotting MRI-derived breast labels, inspecting saved optical records and reporting cohort statistics. MATLAB code for continuous-wave forward simulation, channel selection, Jacobian calculation and five methods for reconstructing absorption contrast."
 keywords:
   - diffuse optical tomography
   - magnetic resonance imaging

@@ -1,8 +1,8 @@
-# Breast Optical Atlas reader tools
+# Breast Optical Atlas
 
 **Dataset** · [Breast Optical Atlas v2.1 on Zenodo](https://doi.org/10.5281/zenodo.25295603) · DOI `10.5281/zenodo.25295603`
 
-Explore MRI-derived breast labels, check stored diffuse optical tomography (DOT) records, and summarize atlas measurements in Python. Try the synthetic CSV below or use the two summary tables in the atlas archive to select cases for further analysis.
+Use the Python tools to view MRI-derived labels, inspect stored diffuse optical tomography (DOT) records and summarize the cohort. The [MATLAB workflow](code/dot/README.md) starts from the released optical meshes and optode layouts. It simulates measurements, computes the absorption Jacobian and reconstructs absorption contrast with five methods.
 
 These tools accompany *A computational breast atlas integrating anatomy and deformation for optical mammography*. The atlas is distributed separately. The bundled CSV and tests use synthetic data. All DOT measurements in the atlas are simulations.
 
@@ -12,10 +12,17 @@ These tools accompany *A computational breast atlas integrating anatomy and defo
 | Rebuild the two reader tables | `code/atlas_metrics.py build` | Atlas directory |
 | Plot a native section through the tumor | `code/plot_atlas_case.py` | One case with reference labels |
 | Check an optical record | `code/inspect_dot_case.py` | One case with DOT files |
+| Run a DOT simulation and reconstruction | [`code/dot/example_DUKE_001.m`](code/dot/example_DUKE_001.m) | One Good or Fair case, MATLAB and NIRFAST 9.1 |
+
+## Run the MATLAB workflow
+
+Follow the [installation and example instructions](code/dot/README.md) for `DUKE_001`. To compare inverse methods using the same measurements, start with the stored amplitudes and channel selection. To repeat the entire optical calculation, start with the mesh and layout files. Both routes use a separate work directory.
+
+The MATLAB code requires the Statistics and Machine Learning Toolbox and a separate installation of NIRFAST 9.1 with the MEX files for your platform. The Python tools can run independently.
 
 ## Try a report without the atlas
 
-Run all commands below from the repository root. The three scripts are in the `code/` directory. Examples printed by the scripts themselves assume you are in that directory. Reporting on a CSV requires only the Python standard library (Python 3.9 or later).
+Run all commands below from the repository root. The three Python scripts are in the `code/` directory. Examples printed by the scripts themselves assume you are in that directory. Reporting on a CSV requires only the Python standard library (Python 3.9 or later).
 
 ```bash
 python code/atlas_metrics.py report examples/synthetic_cases.csv --grades Good Fair --metrics ref_tumor_ml ref_vessel_ml
@@ -108,10 +115,10 @@ The builder reads NIfTI labels and masks, plus `DOT_Recon/recon/summary_rows.csv
 
 ## Scope, citation and licensing
 
-The repository contains reader utilities. It does not include patient data, the segmentation and compression pipeline, the DOT solver, the Jacobian or reconstruction code. The residual stored in `c2_rel_residual` is read from the data. Recomputing it would require the corresponding Jacobian.
+The repository contains the Python reader tools and the MATLAB optical workflow. The atlas data are hosted separately on Zenodo. MRI segmentation, FEM breast compression, mesh generation, optical property assignment and optode placement precede the optical workflow and are outside the scope of this repository. The Python tools read `c2_rel_residual` from the archive. The MATLAB workflow can recompute it.
 
-Cite the software version you used and the matching data release separately. See [CITATION.cff](CITATION.cff) for the software metadata.
+Cite the software release or commit you used and the matching data release separately. See [CITATION.cff](CITATION.cff) for the software metadata.
 
-The Python reader tools and tests are licensed under the [MIT License](LICENSE).
+The [MIT License](LICENSE) covers the original code and tests in this repository. See the [third-party notices](code/dot/THIRD_PARTY_NOTICES.md) for the applicable NIRFAST terms.
 
 The atlas includes cropped [Duke MRI scans](https://doi.org/10.7937/TCIA.e3sv-re93) and [MAMA-MIA annotations](https://doi.org/10.7303/syn60868042). Retain their source citations and observe the [non-commercial reuse terms](https://creativecommons.org/licenses/by-nc/4.0/) described in the data archive. The MIT License does not apply to the atlas data.
